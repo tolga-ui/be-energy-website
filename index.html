@@ -520,9 +520,8 @@ footer nav{display:flex;gap:24px}
   f.addEventListener('submit',function(e){
     e.preventDefault();
     var b=f.querySelector('button');b.disabled=true;
-    fetch('anfrage.php',{method:'POST',body:new FormData(f)})
-      .then(function(r){return r.ok?r.json():Promise.reject();})
-      .then(function(d){if(!d.ok){throw 0;}m.textContent='Danke für Ihre Anfrage. Wir melden uns innerhalb eines Werktags mit Terminvorschlägen.';m.hidden=false;f.reset();})
+    fetch('https://script.google.com/macros/s/AKfycbwA0E8WIJgcbFqDdKo0hfL3dvsta3EEQOp2pPu2zJPXGwxHG6XHhb5TUjpF-k_Nn9HTDA/exec',{method:'POST',mode:'no-cors',body:new URLSearchParams(new FormData(f))})
+      .then(function(){m.textContent='Danke für Ihre Anfrage. Wir melden uns innerhalb eines Werktags mit Terminvorschlägen.';m.hidden=false;f.reset();})
       .catch(function(){m.textContent='Das hat nicht geklappt. Bitte schreiben Sie uns an support@be-energy-systems.de.';m.hidden=false;})
       .then(function(){b.disabled=false;});
   });
