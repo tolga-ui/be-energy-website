@@ -1,0 +1,22 @@
+# BE Energy Systems
+
+> Price Dashboard für Stadtwerke und Energieversorger: Terminmarktpreise für Strom und Gas, Preisalarme, Chartanalyse, KI-Prognose für die nächsten fünf Handelstage und der KI-Assistent Kassandra. Läuft im Browser, ohne Schnittstelle, Hosting in der EU.
+
+## Für wen
+- Vertrieb und Key Account Management für Geschäftskunden (Price Screen, Preisalarme, Export ins Angebot)
+- Energieeinkauf und Portfoliomanagement (Chartanalyse mit RSI, MACD, Bollinger-Bändern, KI-Prognose mit Spanne)
+- Stadtwerke, die ihren Geschäftskunden einen eigenen Zugang mit eigenem Logo geben wollen
+
+## Seiten
+- [Startseite](https://be-energy-systems.de/): Produkt, Ablauf, häufige Fragen, Demo vereinbaren
+- [Terminmarktpreise für Strom und Gas](https://be-energy-systems.de/terminmarktpreise-strom-gas/): Welche Produkte zählen und wie Sie die Preise täglich im Blick behalten.
+- [Strompreis für Gewerbekunden kalkulieren](https://be-energy-systems.de/gewerbestrom-angebot-kalkulieren/): Vom Terminmarkt zum Angebot, mit Rechenbeispiel.
+- [KI-Prognose für Strom und Gas](https://be-energy-systems.de/ki-prognose-strom-gas/): Was eine Prognose leisten kann und wo ihre Grenzen liegen.
+- [Gaspreis für Geschäftskunden kalkulieren](https://be-energy-systems.de/gaspreis-geschaeftskunden-kalkulieren/): Was sich beim Gas vom Strom unterscheidet, mit Rechenbeispiel.
+- [Beschaffung in Tranchen](https://be-energy-systems.de/tranchenbeschaffung-strom-gas/): Feste Termine oder Preislimits, und Tranchenmodelle für Geschäftskunden.
+- [Preisalarm für Strom und Gas](https://be-energy-systems.de/preisalarm-strom-gas/): Schwelle setzen, statt den ganzen Tag auf den Markt zu schauen.
+- [Preisportal für Geschäftskunden](https://be-energy-systems.de/preisportal-geschaeftskunden/): Ein eigener Zugang zu den Preisen, mit Ihrem Logo.
+- [IT und Datenschutz](https://be-energy-systems.de/it-datenschutz-ohne-schnittstelle/): Keine Schnittstelle, keine Installation, Hosting in der EU.
+- [Vertrieb und Einkauf, dieselben Preise](https://be-energy-systems.de/vertrieb-einkauf-gleiche-preise/): Eine Preisbasis für Angebote und Beschaffung.
+- [Impressum](https://be-energy-systems.de/impressum.html)
+- [Datenschutz](https://be-energy-systems.de/datenschutz.html)
