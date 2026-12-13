@@ -20,3 +20,6 @@
 - [Vertrieb und Einkauf, dieselben Preise](https://be-energy-systems.de/vertrieb-einkauf-gleiche-preise/): Eine Preisbasis für Angebote und Beschaffung.
 - [Impressum](https://be-energy-systems.de/impressum.html)
 - [Datenschutz](https://be-energy-systems.de/datenschutz.html)
+
+## Blog
+- [Blog: alle Beiträge](https://be-energy-systems.de/blog/)
