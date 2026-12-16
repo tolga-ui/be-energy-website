@@ -24,3 +24,4 @@
 ## Blog
 - [Blog: alle Beiträge](https://be-energy-systems.de/blog/)
 - [Strompreis Prognose: Methoden, Treiber und Unsicherheiten](https://be-energy-systems.de/blog/strompreis-prognose/)
+- [Angebotskalkulation Software: Kriterien im Energievertrieb](https://be-energy-systems.de/blog/angebotskalkulation-software/)

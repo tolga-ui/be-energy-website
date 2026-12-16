@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Angebotskalkulation Software: Kriterien im Energievertrieb | BE Energy Systems</title>
+<meta name="description" content="Angebotskalkulation Software im Vergleich: Funktionen, Datenaktualität und Arbeitsabläufe für Energieversorger prüfen und passend auswählen.">
+<link rel="canonical" href="https://be-energy-systems.de/blog/angebotskalkulation-software/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/inter-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/inter-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/inter-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/space-grotesk-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/space-grotesk-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/space-grotesk-latin-700-normal.woff2) format('woff2')}
+html{-webkit-text-size-adjust:100%}body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+
+/* v2: heller, ruhiger Auftritt fuer Stadtwerke. Navy und Cyan aus dem Logo, Amber nur fuer Prognose und Gas. Produktflaechen dunkel wie im echten Dashboard. Fester Look, kein Dunkelmodus. */
+:root{
+  --navy:#0B1E3B; --navy-2:#0F1C33; --navy-3:#162A49; --navy-line:#22324D;
+  --ink:#0B1E3B; --ink-soft:#44546B; --ink-mute:#5D6B7E;
+  --paper:#FFFFFF; --mist:#F3F5F8; --line:#DDE3EA; --line-strong:#B7C2CF;
+  --cyan:#1FC7D4; --cyan-text:#07707A; --amber:#F5A524; --amber-text:#8A5200;
+  --on-dark:#FFFFFF; --on-dark-soft:#C5D2E3; --on-dark-mute:#8FA3BF; --up:#4ADE9B; --down:#FF8A8A;
+  --display:'Space Grotesk',system-ui,sans-serif; --body:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;letter-spacing:-.015em}
+h1{font-size:clamp(2.2rem,5.4vw,3.6rem);line-height:1.06;font-weight:700}
+h2{font-size:clamp(1.75rem,3.6vw,2.5rem);line-height:1.12;font-weight:700}
+h3{font-size:1.2rem;line-height:1.3;font-weight:600}
+p{margin:0;text-wrap:pretty}
+a{color:var(--cyan-text)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.band{padding-block:96px}
+.mist{background:var(--mist)}
+.dark{background:var(--navy);color:var(--on-dark)}
+.narrow{max-width:760px}
+.stack>*+*{margin-top:16px}
+.soft{color:var(--ink-soft)}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan-text)}
+.dark .eyebrow{color:var(--cyan)}
+.lead{font-size:clamp(1.05rem,1.6vw,1.2rem);color:var(--ink-soft);max-width:620px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--navy);color:#fff;border:0;border-radius:10px;padding:14px 22px;font:600 16px/1 var(--body);text-decoration:none;cursor:pointer}
+.btn:hover{background:#13305C}
+.btn-ghost{display:inline-flex;align-items:center;gap:8px;color:var(--ink);border:1px solid var(--line-strong);border-radius:10px;padding:13px 20px;font:600 16px/1 var(--body);text-decoration:none}
+.btn-ghost:hover{border-color:var(--ink)}
+.dark .btn{background:var(--cyan);color:var(--navy)}
+.dark .btn:hover{background:#5BD9E2}
+
+/* Kopfzeile */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);backdrop-filter:saturate(1.2) blur(6px)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;padding-block:12px}
+.brand{font-family:var(--display);font-weight:700;font-size:20px;color:var(--ink)}
+.top nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;font-size:15px;font-weight:500}
+.top nav a{color:var(--ink);text-decoration:none;padding-block:10px}
+.top nav a:hover{color:var(--cyan-text)}
+.top nav a.btn{color:#fff;padding:12px 18px}
+
+/* Hero */
+.hero{padding-block:72px 88px;background-image:radial-gradient(circle,var(--line) 1px,transparent 1.2px);background-size:28px 28px;background-position:-14px -14px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:56px;align-items:center}
+.hero-copy{display:flex;flex-direction:column;gap:22px;min-width:0;background:rgba(255,255,255,.82)}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.proof{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--ink-soft);margin-top:10px}
+.proof span{display:inline-flex;align-items:center;gap:8px}
+.proof span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--cyan)}
+
+/* Produktfenster */
+.window{background:var(--navy-2);color:var(--on-dark);border-radius:16px;border:1px solid var(--navy-line);box-shadow:0 30px 60px -30px rgba(11,30,59,.45);overflow:hidden;min-width:0}
+.win-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;border-bottom:1px solid var(--navy-line);font-size:13px}
+.seg{display:inline-flex;background:var(--navy-3);border-radius:8px;padding:3px}
+.seg b,.seg i{font-style:normal;padding:5px 12px;border-radius:6px;font-weight:600}
+.seg b{background:#fff;color:var(--navy)}
+.seg i{color:var(--on-dark-mute)}
+.stamp{color:var(--on-dark-mute)}
+.table-box{overflow-x:auto}
+table.px{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+table.px th{font-weight:600;color:var(--on-dark-mute);font-size:12px;letter-spacing:.06em;text-transform:uppercase;text-align:right;padding:10px 16px}
+table.px th:first-child,table.px td:first-child{text-align:left}
+table.px td{color:var(--on-dark);padding:11px 16px;border-top:1px solid var(--navy-line);text-align:right;white-space:nowrap}
+.u{color:var(--up)}.d{color:var(--down)}.f{color:var(--on-dark-mute)}
+.win-foot{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end;padding:14px 18px 16px;border-top:1px solid var(--navy-line)}
+.mini-label{font-size:12px;color:var(--on-dark-mute);margin-bottom:4px}
+.mini-label b{color:var(--amber);font-weight:600}
+.caption{font-size:12.5px;color:var(--ink-mute);margin-top:10px}
+.dark .caption{color:var(--on-dark-mute)}
+
+/* Kontext mit Studienzahlen */
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:40px}
+.fact{border-top:2px solid var(--navy);padding-top:18px;display:flex;flex-direction:column;gap:10px}
+.fact strong{font-family:var(--display);font-size:2.4rem;line-height:1;font-weight:700}
+.fact small{font-size:13px;color:var(--ink-mute)}
+.sources{font-size:13px;color:var(--ink-mute);margin-top:28px}
+
+/* Zwei Teams */
+.team{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:56px;align-items:center}
+.team + .team{margin-top:96px}
+.team.flip{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
+.team.flip .team-copy{order:2}
+.team-copy{display:flex;flex-direction:column;gap:18px;min-width:0}
+.tag{display:inline-flex;align-self:flex-start;gap:8px;align-items:center;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--mist);border:1px solid var(--line)}
+.tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--cyan)}
+.tag.gas::before{background:var(--amber)}
+ul.checks{list-style:none;padding:0;margin:4px 0 0;display:flex;flex-direction:column;gap:12px}
+ul.checks li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px}
+ul.checks li::before{content:"";width:14px;height:14px;margin-top:6px;border-radius:4px;border:2px solid var(--cyan-text);box-shadow:inset 0 0 0 3px #fff;background:var(--cyan-text)}
+ul.checks b{font-weight:600}
+.alerts{display:flex;flex-direction:column;gap:10px;padding:18px}
+.alert{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--navy-3);border:1px solid var(--navy-line);border-radius:12px;padding:14px 16px;font-size:14px}
+.alert .dot{width:10px;height:10px;border-radius:50%;background:var(--cyan)}
+.alert .dot.g{background:var(--amber)}
+.alert small{display:block;color:var(--on-dark-mute);font-size:12.5px}
+.alert time{color:var(--on-dark-mute);font-size:12.5px;white-space:nowrap}
+
+/* KI */
+.ai-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start;margin-top:48px}
+.chat{background:var(--navy-2);border:1px solid var(--navy-line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.msg{border-radius:12px;padding:14px 16px;font-size:15px;line-height:1.55}
+.msg.q{align-self:flex-end;background:#fff;color:var(--navy);max-width:86%}
+.msg.a{background:var(--navy-3);border:1px solid var(--navy-line);color:var(--on-dark-soft)}
+.msg.a strong{color:#fff}
+.msg.a ul{margin:10px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+.who{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--cyan)}
+.principles{display:flex;flex-direction:column;gap:28px}
+.principle{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px}
+.principle .ico{width:44px;height:44px;border-radius:12px;border:1px solid var(--navy-line);display:flex;align-items:center;justify-content:center;color:var(--cyan)}
+.principle p{color:var(--on-dark-soft);margin-top:6px}
+
+/* Schritte */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:40px;counter-reset:s}
+.step{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:10px;counter-increment:s}
+.step::before{content:counter(s,decimal-leading-zero);font-family:var(--display);font-weight:700;font-size:15px;color:var(--cyan-text)}
+
+/* White-Label */
+.wl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.wl-mock{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 24px 48px -32px rgba(11,30,59,.35);min-width:0}
+.wl-bar{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line);font-size:13px;color:var(--ink-soft)}
+.wl-logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;color:var(--ink)}
+.wl-logo i{width:26px;height:26px;border-radius:7px;background:#2E7D4F;display:block}
+.wl-body{padding:18px}
+.wl-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:18px;padding:11px 0;border-top:1px solid var(--line);font-size:14px;font-variant-numeric:tabular-nums}
+.wl-row:first-child{border-top:0;color:var(--ink-mute);font-size:12px;text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+
+/* Sicherheit */
+.sec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:40px}
+.sec div{border:1px solid var(--line);border-radius:14px;padding:22px;background:#fff}
+.sec h3{font-size:1.05rem;margin-bottom:8px}
+.sec p{font-size:15px;color:var(--ink-soft)}
+
+/* Referenz */
+.ref{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:start}
+.ref .mark{width:56px;height:56px;border-radius:14px;background:var(--navy);display:flex;align-items:center;justify-content:center}
+.ref p.big{font-family:var(--display);font-size:clamp(1.3rem,2.4vw,1.7rem);line-height:1.35;font-weight:500;color:var(--ink)}
+
+.news{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center;background:var(--navy);color:var(--on-dark);border-radius:20px;padding:40px}
+.news h2{font-size:clamp(1.5rem,3vw,2rem)}
+.news p{color:var(--on-dark-soft);margin-top:10px;max-width:640px}
+.news .btn{background:var(--cyan);color:var(--navy)}
+.news .btn:hover{background:#5BD9E2}
+.news small{display:block;color:var(--on-dark-mute);font-size:13px;margin-top:12px}
+@media (max-width:760px){.news{grid-template-columns:minmax(0,1fr);padding:28px}}
+
+/* FAQ */
+.faq{margin-top:32px;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;padding:20px 40px 20px 0;font-weight:600;font-size:17px;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:6px;top:16px;font-size:24px;font-weight:400;color:var(--cyan-text)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{padding:0 0 22px;color:var(--ink-soft);max-width:760px}
+
+/* Demo */
+.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}
+form{display:flex;flex-direction:column;gap:16px;background:#fff;color:var(--ink);border-radius:16px;padding:28px}
+label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
+input,select{font:400 16px/1.4 var(--body);padding:12px 14px;border:1px solid var(--line-strong);border-radius:10px;background:#fff;color:var(--ink);min-height:48px}
+form .btn{background:var(--navy);color:#fff;justify-content:center;margin-top:6px}
+form .btn:hover{background:#13305C}
+.sent{font-size:15px;color:var(--cyan-text);font-weight:500}
+.note{font-size:13px;color:var(--ink-mute)}
+.contact-list{display:flex;flex-direction:column;gap:14px;margin-top:26px;color:var(--on-dark-soft)}
+.contact-list b{color:#fff;font-weight:600}
+
+footer{background:var(--navy);color:var(--on-dark-soft);border-top:1px solid var(--navy-line);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-block:28px}
+footer a{color:var(--on-dark-soft)}
+footer nav{display:flex;gap:24px}
+
+@media (max-width:960px){
+  .hero-grid,.team,.ai-grid,.wl,.demo{grid-template-columns:minmax(0,1fr);gap:40px}
+  .team.flip{grid-template-columns:minmax(0,1fr)}
+  .team.flip .team-copy{order:0}
+  .sec{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .band{padding-block:64px}
+  .hero{padding-block:48px 56px}
+  .facts,.steps,.sec{grid-template-columns:minmax(0,1fr)}
+  .team + .team{margin-top:64px}
+  .ref{grid-template-columns:minmax(0,1fr)}
+  .top nav{gap:2px 16px;font-size:14px}
+}
+
+/* Themenseiten */
+.article h2{margin-top:56px;font-size:clamp(1.5rem,3vw,2rem)}
+.article h2:first-child{margin-top:0}
+.article p,.article ul,.article ol{margin-top:16px}
+.article ul.plain,.article ol{padding-left:22px;display:flex;flex-direction:column;gap:10px}
+.example{margin-top:24px;border:1px solid var(--line);border-left:4px solid var(--cyan-text);border-radius:12px;padding:20px 22px;background:#fff}
+.example p{margin-top:0}
+.example small{display:block;color:var(--ink-mute);font-size:13px;margin-bottom:8px}
+.more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:32px}
+.more a{display:block;border:1px solid var(--line);border-radius:14px;padding:22px;background:#fff;color:var(--ink);text-decoration:none}
+.more a:hover{border-color:var(--cyan-text)}
+.more b{display:block;font-family:var(--display);font-size:1.1rem;margin-bottom:6px}
+.more span{font-size:15px;color:var(--ink-soft)}
+@media (max-width:760px){.more{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>.artikel{min-width:0;overflow-wrap:break-word} .artikel h3{margin-top:28px} .artikel img{max-width:100%;height:auto;display:block;margin-top:24px;border-radius:12px} .artikel table{display:block;overflow-x:auto;border-collapse:collapse;margin-top:16px} .artikel td,.artikel th{border:1px solid var(--line);padding:6px 10px;text-align:left} .artikel ul,.artikel ol{padding-left:22px}</style>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://be-energy-systems.de/blog/angebotskalkulation-software/">
+<meta property="og:title" content="Angebotskalkulation Software: Kriterien im Energievertrieb">
+<meta property="og:description" content="Angebotskalkulation Software im Vergleich: Funktionen, Datenaktualität und Arbeitsabläufe für Energieversorger prüfen und passend auswählen.">
+<meta name="date" content="2026-12-15">
+<meta name="outrank-id" content="d6a9daff-b0fe-4188-9004-7b1dba98a0ef">
+<meta property="og:image" content="https://be-energy-systems.de/blog/angebotskalkulation-software/bild.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Angebotskalkulation Software: Kriterien im Energievertrieb", "description": "Angebotskalkulation Software im Vergleich: Funktionen, Datenaktualität und Arbeitsabläufe für Energieversorger prüfen und passend auswählen.", "datePublished": "2026-12-15T08:00:00+01:00", "dateModified": "2026-12-15T08:00:00+01:00", "mainEntityOfPage": "https://be-energy-systems.de/blog/angebotskalkulation-software/", "author": {"@type": "Person", "@id": "https://be-energy-systems.de/#tolga-ermis", "name": "Tolga Ermis", "url": "https://be-energy-systems.de/impressum.html"}, "publisher": {"@type": "Organization", "@id": "https://be-energy-systems.de/#organization", "name": "BE Energy Systems", "url": "https://be-energy-systems.de/", "logo": {"@type": "ImageObject", "url": "https://be-energy-systems.de/apple-touch-icon.png"}}, "inLanguage": "de", "image": "https://be-energy-systems.de/blog/angebotskalkulation-software/bild.jpg"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Start", "item": "https://be-energy-systems.de/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://be-energy-systems.de/blog/"}, {"@type": "ListItem", "position": 3, "name": "Angebotskalkulation Software: Kriterien im Energievertrieb", "item": "https://be-energy-systems.de/blog/angebotskalkulation-software/"}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><img src="/logo/be-energy-logo.svg" alt="BE Energy Systems" width="166" height="50" style="display:block;height:50px;width:auto"></a>
+  <nav aria-label="Hauptnavigation">
+    <a href="/#vertrieb">Vertrieb</a>
+    <a href="/#einkauf">Einkauf</a>
+    <a href="/#ki">KI</a>
+    <a href="/#wissen">Wissen</a>
+    <a href="/#demo">Kontakt</a>
+  </nav>
+</div></header>
+<main><section class="band"><div class="wrap narrow article stack">
+  <p class="eyebrow">Blog</p>
+  <h1>Angebotskalkulation Software: Kriterien im Energievertrieb</h1>
+  <p class="lead">Angebotskalkulation Software im Vergleich: Funktionen, Datenaktualität und Arbeitsabläufe für Energieversorger prüfen und passend auswählen.</p>
+  <p class="stand" style="margin-top:16px;font-size:14px;color:var(--ink-soft)">Autor: Tolga Ermis · Veröffentlicht am 15.12.2026 · Aktualisiert am 15.12.2026</p>
+  <article class="artikel">
+<img src="/blog/angebotskalkulation-software/bild.jpg" alt="Eine Grafik zeigt ein Gerät zur Strommessung und eine mechanische Rechenmaschine mit dem Titel Angeboteskalkulation Software im Energievertrieb.">
+<p>Im deutschen Stromgroßhandel fiel der durchschnittliche Day-Ahead-Baseloadpreis von rund <strong>235,46 €/MWh</strong> im Jahr 2022 auf <strong>95,18 €/MWh</strong> im Jahr 2023, ein Rückgang von ungefähr <strong>60 %</strong> laut dem <a href="https://www.bundesnetzagentur.de/SharedDocs/Pressemitteilungen/DE/2024/20241127_Monitoringbericht.html" rel="noopener">Monitoringbericht 2024 von Bundesnetzagentur und Bundeskartellamt</a>. Solche Ausschläge treffen jedes Gewerbekundenangebot unmittelbar in der Marge.</p>
+<p>Wer eine <strong>Angebotskalkulation Software</strong> für den Energievertrieb auswählt, prüft oft zuerst die Länge der Funktionsliste. Dieser Maßstab greift zu kurz. Über die Qualität eines Angebots entscheiden drei Fragen: Woher stammen die Marktpreise, welcher Zeitstempel klebt an ihnen und wie sauber läuft die Kalkulation zwischen Vertrieb und Energieeinkauf durch das eigene Unternehmen. Ein Angebot, das auf einem Stand aus der Hochphase rechnet, während der Markt längst gedreht hat, verliert entweder den Auftrag oder die Marge. Ein fehlender Stichtag oder eine vermischte Kostenposition wiegt daher schwerer als ein zusätzliches Diagramm in der Oberfläche.</p>
+<p>Energieversorger und große gewerbliche Energieabnehmer brauchen Werkzeuge, die Herkunft, Lieferbezug und Freigabe lückenlos dokumentieren. Erst wenn Vertrieb, Key Account Management und Einkauf auf derselben Datenbasis rechnen, bleiben Angebote bei Rückfragen von Kunden, Einkaufskomitees und Geschäftsführung belastbar.</p>
+<h2>Inhaltsverzeichnis</h2>
+<ul>
+<li><a href="#warum-die-wahl-der-software-am-preisstand-hangt" rel="noopener">Warum die Wahl der Software am Preisstand hängt</a><ul>
+<li><a href="#wer-im-energiegeschaft-auf-belastbare-preisstande-angewiesen-ist" rel="noopener">Wer im Energiegeschäft auf belastbare Preisstände angewiesen ist</a></li>
+</ul>
+</li>
+<li><a href="#softwaretypen-und-einsatzszenarien-im-vergleich" rel="noopener">Softwaretypen und Einsatzszenarien im Vergleich</a><ul>
+<li><a href="#softwaretypen-und-ihre-typischen-eigenschaften-bei-der-angebotskalkulation" rel="noopener">Softwaretypen und ihre typischen Eigenschaften bei der Angebotskalkulation</a></li>
+<li><a href="#welcher-typ-zu-welchem-einsatzszenario-passt" rel="noopener">Welcher Typ zu welchem Einsatzszenario passt</a></li>
+<li><a href="#datenqualitat-regulatorische-anforderungen-und-datenschutz-prufen" rel="noopener">Datenqualität, regulatorische Anforderungen und Datenschutz prüfen</a></li>
+</ul>
+</li>
+<li><a href="#funktionen-fur-terminmarkt-komponenten-und-freigabe-prufen" rel="noopener">Funktionen für Terminmarkt, Komponenten und Freigabe prüfen</a><ul>
+<li><a href="#fragen-zu-terminmarktprodukten-und-preisdarstellung" rel="noopener">Fragen zu Terminmarktprodukten und Preisdarstellung</a></li>
+<li><a href="#fragen-zu-schwellenalarmen-und-kalkulationskomponenten" rel="noopener">Fragen zu Schwellenalarmen und Kalkulationskomponenten</a></li>
+</ul>
+</li>
+<li><a href="#datenaktualitat-und-stichtag-im-angebot-festlegen" rel="noopener">Datenaktualität und Stichtag im Angebot festlegen</a><ul>
+<li><a href="#spotmarkt-und-terminmarkt-sauber-auseinanderhalten" rel="noopener">Spotmarkt und Terminmarkt sauber auseinanderhalten</a></li>
+<li><a href="#marktprodukte-und-der-stichtag-den-das-angebot-festhalten-muss" rel="noopener">Marktprodukte und der Stichtag, den das Angebot festhalten muss</a></li>
+</ul>
+</li>
+<li><a href="#vom-grohandelspreis-zum-gewerbekundenpreis" rel="noopener">Vom Großhandelspreis zum Gewerbekundenpreis</a><ul>
+<li><a href="#typisierter-gewerbekunde-getrennte-preisbestandteile" rel="noopener">Typisierter Gewerbekunde: getrennte Preisbestandteile</a></li>
+<li><a href="#technische-mindestanforderungen-an-die-komponentenbrucke" rel="noopener">Technische Mindestanforderungen an die Komponentenbrücke</a></li>
+</ul>
+</li>
+<li><a href="#arbeitsablauf-von-der-marktbeobachtung-bis-zur-freigabe" rel="noopener">Arbeitsablauf von der Marktbeobachtung bis zur Freigabe</a><ul>
+<li><a href="#die-sechs-schritte-von-der-produktwahl-bis-zur-dokumentierten-freigabe" rel="noopener">Die sechs Schritte von der Produktwahl bis zur dokumentierten Freigabe</a></li>
+<li><a href="#chartanalyse-und-ki-einschatzung-vor-der-freigabe" rel="noopener">Chartanalyse und KI-Einschätzung vor der Freigabe</a></li>
+</ul>
+</li>
+<li><a href="#auswahl-vor-dem-anbieterkontakt-absichern" rel="noopener">Auswahl vor dem Anbieterkontakt absichern</a><ul>
+<li><a href="#funf-prufungen-vor-dem-ersten-vertragsgesprach" rel="noopener">Fünf Prüfungen vor dem ersten Vertragsgespräch</a></li>
+<li><a href="#realistische-grenzen-von-prognosen-und-konkreter-nachster-schritt" rel="noopener">Realistische Grenzen von Prognosen und konkreter nächster Schritt</a></li>
+</ul>
+</li>
+<li><a href="#kurze-zusammenfassung" rel="noopener">Kurze Zusammenfassung</a></li>
+<li><a href="#haufige-fragen-zur-angebotskalkulation-software" rel="noopener">Häufige Fragen zur Angebotskalkulation Software</a><ul>
+<li><a href="#wann-reicht-eine-tabellenkalkulation-nicht-mehr-aus" rel="noopener">Wann reicht eine Tabellenkalkulation nicht mehr aus</a></li>
+<li><a href="#warum-mussen-spotmarkt-und-terminmarkt-getrennt-erfasst-werden" rel="noopener">Warum müssen Spotmarkt und Terminmarkt getrennt erfasst werden</a></li>
+<li><a href="#wie-unterstutzt-kunstliche-intelligenz-den-energieeinkauf-sachlich" rel="noopener">Wie unterstützt Künstliche Intelligenz den Energieeinkauf sachlich</a></li>
+<li><a href="#welche-angaben-braucht-ein-pruffahiges-gewerbekundenangebot" rel="noopener">Welche Angaben braucht ein prüffähiges Gewerbekundenangebot</a></li>
+</ul>
+</li>
+<li><a href="#quellen" rel="noopener">Quellen</a></li>
+</ul>
+
+<h2>Warum die Wahl der Software am Preisstand hängt</h2>
+<p>Ein Jahresmittelwert verdeckt genau jene Preisrisiken, an denen Festpreisangebote scheitern. Im Jahr 2024 sank der durchschnittliche deutsche Day-Ahead-Großhandelspreis laut der <a href="https://bundesnetzagentur.de/SharedDocs/Pressemitteilungen/EN/2026/20260104_SMARD.html" rel="noopener">Pressemitteilung der Bundesnetzagentur zu den SMARD-Daten</a> um <strong>17,5 %</strong> gegenüber dem Vorjahr auf <strong>78,51 €/MWh</strong>. Trotz dieses niedrigeren Durchschnitts verdichteten sich die Extremphasen: In <strong>457 von 8.784 Stunden</strong> (rund <strong>5,2 %</strong> aller Jahresstunden) lagen die Großhandelspreise 2024 im negativen Bereich, nachdem es 2023 noch <strong>301 von 8.760 Stunden</strong> (etwa <strong>3,4 %</strong>) gewesen waren.</p>
+<p>Der Durchschnitt sagt also wenig über den Preis aus, den ein Kunde tatsächlich verursacht.</p>
+<p>Noch deutlicher zeigt sich das Risiko in der Streuung innerhalb eines einzelnen Jahres. Die deutschen Großhandelspreise streuen innerhalb eines Jahres sehr breit um den Mittelwert, und Extremwerte treten in beide Richtungen auf, in die Höhe wie in den negativen Bereich. Ein gewerblicher Liefervertrag mit ausgeprägter Spitzenlast oder ungünstigem Abnahmeprofil reagiert empfindlich auf diese Verteilung, weil die teuren Stunden überproportional ins Gewicht fallen. Rechnet ein Vertriebsteam mit einem veralteten Stichtag oder einem pauschalen Mittelwert, bildet das Angebot die tatsächliche Risikostruktur nicht ab. Die Marge ist dann bereits im ersten Angebot verbraucht, bevor der Einkauf die erste Tranche gesichert hat.</p>
+
+<h3>Wer im Energiegeschäft auf belastbare Preisstände angewiesen ist</h3>
+<p>Zwei Rollen tragen die Verantwortung für jedes Geschäftskundenangebot, arbeiten aber häufig mit unterschiedlichen Ständen. Vertriebs- und Key-Account-Teams benötigen aktuelle <a href="https://be-energy-systems.de/terminmarktpreise-strom-gas/" rel="noopener">Terminmarktpreise für Strom und Gas</a>, um Anfragen schnell zu beziffern und in Kundengesprächen sauber zu begründen. Energieeinkauf und Portfoliomanagement beobachten dagegen laufend die Marktbewegung, legen Tranchenzeitpunkte fest und sichern offene Mengen ab. Auch große gewerbliche Energieabnehmer prüfen Angebote von Lieferanten gegen aktuelle Börsennotierungen, um Laufzeiten und Beschaffungsmodelle realistisch einzuordnen. Weicht der Vertriebsstand vom Einkaufsstand ab, entsteht eine Differenz, die niemand im Komitee erklären kann.</p>
+<p>Eine <strong>Angebotskalkulation Software</strong> im Energiegeschäft muss deshalb drei Aufgaben gleichzeitig erfüllen: Sie stellt Terminmarktpreise mit sichtbarem Zeitstempel bereit, trennt Produkte strikt nach <strong>Base</strong> und <strong>Peak</strong> und führt alle Kalkulationskomponenten in eigenen Feldern. Daraus ergeben sich drei Prüfachsen für jede Auswahlentscheidung:</p>
+<ul>
+<li><strong>Funktionen:</strong> Welche Handelsprodukte, Durchschnittswerte, Alarme und Kalkulationsfelder das System abbildet. Wer Base- und Peak-Mengen in einem Feld vermischt, kann Lastprofile nicht sauber bewerten.</li>
+<li><strong>Datenaktualität:</strong> Wie transparent Herkunft, Stichtag, Lieferbezug und Bindefrist am Angebot dokumentiert bleiben. Ein Preis ohne Zeitstempel ist bei einer Marktbewegung von wenigen Tagen bereits eine ungeprüfte Annahme.</li>
+<li><strong>Arbeitsabläufe:</strong> Wie verlustfrei Zahlen vom Einkauf in den Vertrieb, in das Einkaufskomitee und bis zur Freigabe gelangen, ohne dass Zwischenschritte per E-Mail oder abgeleiteter Tabelle entstehen.</li>
+</ul>
+<p>Software strukturiert diesen Prozess und macht Annahmen sichtbar. Die Verantwortung für Preisstellung, Risikolimit und Beschaffungsentscheidung bleibt jedoch immer beim Unternehmen.</p>
+
+<h2>Softwaretypen und Einsatzszenarien im Vergleich</h2>
+<p>Vor jedem Anbietervergleich lohnt ein nüchterner Blick auf die eigene Systemlandschaft. In einer 2024 durchgeführten Befragung von 150 IT-Entscheidungsträgern deutscher Unternehmen aus Energieerzeugung und Energieversorgung gaben <strong>19 %</strong> an, weiterhin vollständig inkompatible IT-Systeme zu nutzen, wie Silicon auf Basis der Studie Frends Energy Insight 2024 berichtet. Gleichzeitig griffen laut dem Statistischen Bundesamt (Destatis) im Jahr 2025 bereits <strong>54 %</strong> der deutschen Unternehmen mit mindestens zehn Beschäftigten auf kostenpflichtige Cloud-Services zurück.</p>
+<p>Zwischen gewachsenen Tabellen und modernen browserbasierten Plattformen fallen die Werkzeuge für die Angebotskalkulation in vier Grundtypen. Die folgende Übersicht beschreibt typische Eigenschaften und stellt kein Produktrating dar.</p>
+
+<h3>Softwaretypen und ihre typischen Eigenschaften bei der Angebotskalkulation</h3>
+<table>
+<thead>
+<tr>
+<th>Softwaretyp</th>
+<th>Marktdaten</th>
+<th>Dokumentation des Angebots</th>
+<th>Freigabe mit Komitee</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Tabellenkalkulation mit eigenen Tarifblättern</td>
+<td>manuell eingetragen, Stichtag frei wählbar</td>
+<td>nur mit Disziplin und Versionierung</td>
+<td>meist per E-Mail oder Export</td>
+</tr>
+<tr>
+<td>ERP- oder Tarifmodul</td>
+<td>oft Stammdaten, Terminpreise per Import</td>
+<td>Angebote im System, Preisbestandteile teilweise getrennt</td>
+<td>Workflow im System, je nach Konfiguration</td>
+</tr>
+<tr>
+<td>CRM mit Angebotsmodul</td>
+<td>selten integriert</td>
+<td>Angebotshistorie gut, Preisherkunft schwach</td>
+<td>Freigabe gut, Marktbezug fehlt</td>
+</tr>
+<tr>
+<td>Marktdatenplattform mit Kalkulationsbezug</td>
+<td>Terminpreise, Durchschnitte und Alarme direkt verfügbar</td>
+<td>Zeitstempel und Export, Komponenten meist extern</td>
+<td>Berichte für Einkaufskomitee und Geschäftsführung</td>
+</tr>
+</tbody></table>
+
+<h3>Welcher Typ zu welchem Einsatzszenario passt</h3>
+<p>Tabellenkalkulationen mit eigenen Tarifblättern bleiben flexibel und lassen sich rasch an interne Besonderheiten anpassen. Für einen Energieversorger mit wenigen gewerblichen Angeboten pro Monat reicht eine sauber gepflegte Datei oft aus, solange Stichtag, Schreibrechte und Versionierung verbindlich geregelt sind. Sobald mehrere Vertriebsmitarbeiter parallel Festpreisangebote rechnen, kippt diese Einfachheit in ein Risiko: Kopierte Arbeitsmappen tragen rasch unterschiedliche Preisstände und unbemerkte Formeländerungen weiter.</p>
+<p>ERP- und Tarifmodule spielen ihre Stärke bei Stammdaten, Vertragslaufzeiten und nachgelagerter Abrechnung aus. Marktdaten fließen dort häufig nur über zeitverzögerte Importe ein. Wer bereits ein ERP-Tarifmodul betreibt, prüft am besten zuerst dessen Schnittstellen für aktuelle Terminpreise, bevor ein zweites System Stammdaten doppelt pflegt.</p>
+<p>CRM-Systeme mit Angebotsmodul bilden Kundenhistorie, Gesprächsnotizen und interne Freigabeschritte zuverlässig ab. Für den Energievertrieb fehlt ihnen meist eine eigene Marktdatenbasis, sodass der eigentliche Energiepreis wieder manuell nachgetragen wird. Marktdatenplattformen mit Kalkulationsbezug schließen genau diese Lücke, indem sie Terminpreise, Durchschnitte, Schwellenalarme und Berichte für Einkaufskomitee und Geschäftsführung direkt bündeln. Im Energieeinkauf zählen dabei besonders Charts, klar gesetzte Preisgrenzen und nachvollziehbare Entscheidungen, weil Tranchenbeschaffungen sich oft über Wochen erstrecken.</p>
+
+<h3>Datenqualität, regulatorische Anforderungen und Datenschutz prüfen</h3>
+<p>Steigende oder sprunghafte Marktpreise verschärfen die Anforderungen an jede Preisdokumentation. Zugleich können regulatorische Meldepflichten im Strom- und Gashandel strukturierte Datenformate verlangen: Wie das Manual of Procedures for Data Reporting der ACER zeigt, sehen REMIT-Meldungen je nach Meldepflicht des Unternehmens vorgegebene elektronische Formate, eindeutige Marktteilnehmerkennungen und vollständige Vertragsangaben vor. Ob und in welchem Umfang diese Pflichten Ihr Unternehmen treffen, hängt von Ihrer Rolle am Markt ab. Relevant ist der Punkt für die Softwareauswahl trotzdem: Wer sauber strukturierte Preis- und Vertragsdaten pflegt, bereitet spätere Melde- oder Nachweispflichten deutlich leichter vor.</p>
+<p>Für die Softwareauswahl ergeben sich daraus konkrete technische Prüfpunkte:</p>
+<ul>
+<li><strong>Unveränderbare Angebotsmetadaten:</strong> Produkt, Lieferjahr, Lieferprofil, Einheit, Währung, Zeitstempel und Preisquelle müssen fest am Datensatz hängen.</li>
+<li><strong>Pflichtfeldvalidierung und Plausibilitätsprüfung:</strong> Das System fängt fehlende Kontraktcodes, widersprüchliche Lieferzeiträume oder vertauschte Einheiten vor der Freigabe ab.</li>
+<li><strong>Revisionssicherer Audit Trail und Export:</strong> Einkauf und Vertrieb können später eindeutig belegen, welcher beobachtete Terminmarktpreis zu welcher Beschaffungsentscheidung und welchem Kundenangebot geführt hat.</li>
+</ul>
+<p>Auch der Datenschutz gehört in diese Prüfung, besonders bei browserbasierten Lösungen. BE Energy Systems hostet seine Plattform bei Amazon Web Services in der EU-Region Stockholm und schließt mit Kunden einen Vertrag zur Auftragsverarbeitung nach Artikel 28 DSGVO ab. Verbindliche Vorgaben zu Meldepflichten oder datenschutzrechtlichen Einzelfragen klären Sie am besten mit Ihrer Rechts- oder Compliance-Abteilung.</p>
+
+<h2>Funktionen für Terminmarkt, Komponenten und Freigabe prüfen</h2>
+<p>Wer Produktbroschüren liest, stößt überall auf ähnliche Schlagworte. Belastbare Unterschiede zeigen sich erst, wenn Sie jede benötigte Funktion als konkrete Frage an den Softwareanbieter formulieren und sich den Nachweis live am Bildschirm zeigen lassen.</p>
+
+<h3>Fragen zu Terminmarktprodukten und Preisdarstellung</h3>
+<p>Der deutsche Stromterminmarkt für das Marktgebiet Deutschland/Luxemburg arbeitet mit fest definierten Handelsprodukten. Wie der Monitoringbericht 2024 der Bundesnetzagentur beschreibt, unterscheidet die EEX bei Phelix-DE-Jahresfutures nach dem folgenden Kalenderjahr und späteren Lieferjahren sowie zwischen <strong>Base-</strong> und <strong>Peak-Lastprofilen</strong>. Kalenderjahr, Laufzeit und Lastprofil sind keine bloßen Ansichtsfilter, sondern eigenständige Produkte mit eigenen Preisen.</p>
+<p>Stellen Sie Anbietern dazu vier direkte Fragen:</p>
+<ol>
+<li><strong>Bildet die Oberfläche Terminmarktprodukte nach Kalenderjahr, Quartal und Monat sowie getrennt nach Base und Peak ab?</strong> Nur dann lässt sich die tatsächliche Handelsstruktur der Börse ohne Umrechnung an Ihre Lieferangebote anbinden.</li>
+<li><strong>Zeigt das System Bid- und Ask-Preise neben einem sichtbaren Zeitstempel?</strong> Der Unterschied zwischen Geld- und Briefkurs spielt bei engen Margen und größeren Mengen eine direkte Rolle, und ohne Zeitstempel bleibt unklar, ob die Zahl zehn Minuten oder zwei Tage alt ist.</li>
+<li><strong>Berechnet die Software Durchschnittspreise für ausgewählte Produkte und Zeiträume automatisch?</strong> Standardisierte Jahresdurchschnittspreise oder gleitende Durchschnitte liefern eine saubere Grundlage für strukturierte Angebote und Ausschreibungen, ohne dass Mitarbeiter einzelne Tageskurse manuell mitteln müssen.</li>
+<li><strong>Lassen sich Preise ohne Abtippen in Angebot, Kundengespräch oder internen Bericht übernehmen?</strong> Jede manuelle Übertragung zwischen Browser, Tabellenblatt und E-Mail erzeugt Übertragungsfehler und kostet im Tagesgeschäft wertvolle Minuten.</li>
+</ol>
+<p>In unserem Price Dashboard übernimmt der Price Screen genau diese Struktur: Er zeigt Bid und Ask für Strom und Gas über Kalenderjahre, Quartale und Monate sowie getrennt nach Base und Peak, inklusive sichtbarem Zeitstempel und direktem Export.</p>
+
+<h3>Fragen zu Schwellenalarmen und Kalkulationskomponenten</h3>
+<p>Marktbeobachtung scheitert im Alltag selten an fehlenden Daten, sondern an fehlender Zeit. Prüfen Sie deshalb, wie Preisalarme arbeiten.</p>
+<blockquote>
+<p>Ein brauchbarer Preisalarm meldet das Erreichen einer von Ihnen gesetzten Preisschwelle, statt Postfächer mit unsortierten Tagesbewegungen zu fluten.</p>
+</blockquote>
+<p>Fragen Sie den Anbieter ausdrücklich, ob Sie eigene Zielwerte pro Produkt hinterlegen können. In unserem System lösen Preisalarme aus, sobald ein Produkt die vom Nutzer definierte Schwelle erreicht, sodass Vertrieb und Einkauf gezielt reagieren können, statt durchgehend alle Kontrakte im Blick zu behalten.</p>
+<p>Genauso entscheidend ist die interne Struktur der Kalkulationsfelder. Prüfen Sie, ob Ihre <strong>Angebotskalkulation Software</strong> Beschaffungspreis, Netzentgelte, Abgaben, Umlagen, Steuern und Marge strikt in getrennten Feldern führt. Verschmelzen diese Positionen in einem einzigen Endpreis, lässt sich bei einer Rückfrage des Kunden oder einer Änderung regulierter Entgelte nicht mehr nachvollziehen, welcher Teil des Angebots angepasst werden muss.</p>
+
+<h2>Datenaktualität und Stichtag im Angebot festlegen</h2>
+<p>Bis ein Gewerbekunde unterschreibt, läuft der Terminmarkt weiter. Fehlt dann ein dokumentierter Preisstand, streiten Vertrieb und Einkauf über dieselbe Differenz: gilt der alte Preis noch, wer trägt die Bewegung, und ab welcher Abweichung wird nachkalkuliert?</p>
+<p>In jedes Angebot gehören drei Angaben: der Marktpreis, sein Stichtag und die Gültigkeitsfrist. Nur zusammen machen sie die Marge prüfbar und die Zusage gegenüber dem Kunden eindeutig. Ein schneller Datenfeed ersetzt diese Dokumentation nicht.</p>
+
+<h3>Spotmarkt und Terminmarkt sauber auseinanderhalten</h3>
+<p>Gemischte Vertriebsteams vermischen Spot- und Terminmarktpreise. Die Märkte haben unterschiedliche Aufgaben. Der Spotmarkt beschreibt die kurzfristige Beschaffung für den nächsten Tag und dient der Plausibilisierung oder indexierten Liefermodellen. Terminprodukte bilden die Basis für Tranchenmodelle und Festpreisangebote über künftige Monate, Quartale oder Jahre.</p>
+<p>Beim Gas kommt zum Handelspunkt Trading Hub Europe (THE) die physische Versorgungslage hinzu. Speicherstände und Winterlieferungen prägen die Risikobewertung, ersetzen aber keine eigene Prüfung der Lieferpflichten. Eine Software, die nur einen Endpreis ausgibt, verschweigt, ob der Wert vom Spot, vom Terminmarkt oder aus einer Modellrechnung stammt.</p>
+
+<h3>Marktprodukte und der Stichtag, den das Angebot festhalten muss</h3>
+<table>
+<thead>
+<tr>
+<th>Marktprodukt</th>
+<th>Typische Verwendung</th>
+<th>Im Angebot dokumentieren</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Spot Day-Ahead</td>
+<td>kurzfristige Beschaffung und Plausibilisierung</td>
+<td>Handelstag und Uhrzeit des Preisstands</td>
+</tr>
+<tr>
+<td>Base Jahresprodukt</td>
+<td>Grundlage vieler Festpreisangebote</td>
+<td>Lieferjahr, Stichtag, Produktkennung</td>
+</tr>
+<tr>
+<td>Peak Jahresprodukt</td>
+<td>Beschaffung für Lieferungen in Spitzenlastzeiten</td>
+<td>Lieferjahr, Lastprofil, Stichtag</td>
+</tr>
+<tr>
+<td>Quartal oder Monat</td>
+<td>kürzere Laufzeiten und Lastgangstruktur</td>
+<td>Lieferzeitraum und Stichtag</td>
+</tr>
+<tr>
+<td>Gas THE Jahresprodukt</td>
+<td>Gasangebote am Handelspunkt THE</td>
+<td>Lieferjahr, Einheit, Stichtag</td>
+</tr>
+</tbody></table>
+<p>Prüfen Sie, welche Lieferjahre die Software tatsächlich führt. BE Energy bietet Frontjahr und Lieferjahre für Strom und Gas. Maßstab ist nicht die Länge der Funktionsliste, sondern Herkunft und Zeitstempel jedes Preises auf dem Weg durch Vertrieb und Einkauf. Kontrollieren Sie an den eigenen Vertragslaufzeiten, ob alle benötigten Kontrakte mit Zeitstempel ausgewiesen sind.</p>
+<p>Sie ersetzt den festgehaltenen Marktpreis nicht. Jede Einschätzung nennt die Indikatoren und Werte, auf denen sie beruht, damit das Team sie gegen den Stichtag prüfen kann.</p>
+<p>Amtliche Marktdaten wie die jährlichen Berichte, die Bundesnetzagentur und Bundeskartellamt auf Grundlage von Energiewirtschaftsgesetz und Gesetz gegen Wettbewerbsbeschränkungen laut der Monitoring-Übersicht der Bundesnetzagentur zur Markttransparenz veröffentlichen, eignen sich zur Plausibilisierung von Marktannahmen. Eine Kaufempfehlung sind sie nicht. Lastprofil, Risikolimit, Vertragsstruktur und Liquidität prüft das Unternehmen selbst.</p>
+<blockquote>
+<p><strong>Grundregel für jedes Angebot:</strong> Ein Angebot ohne Stichtag ist nicht prüfbar, und ein Stichtag ohne Lieferbezug ist wertlos.</p>
+</blockquote>
+
+<h2>Vom Großhandelspreis zum Gewerbekundenpreis</h2>
+<p>Ein Börsenkurs ist noch kein Gewerbekundenpreis. Die Bundesnetzagentur im Verbraucherportal zu Energiepreisen hält fest, dass jeder Lieferant seine Tarife selbst kalkuliert und sich der Strompreis aus mehreren getrennten Bestandteilen zusammensetzt. Regulierte Kosten laufen am Terminmarkt vorbei. Netzentgelte, Abgaben, Umlagen und Steuern folgen eigenen Stichtagen, nicht der Bewegung von Base oder Peak.</p>
+<p>Monitoringberichte von Bundesnetzagentur und Bundeskartellamt machen die Lücke sichtbar, ohne sie für ein einzelnes Angebot zu schließen. Energiebeschaffung, Netzentgelte sowie Vertrieb und Marge decken nur einen Teil des Endpreises. Der Rest sind gesetzliche und regulierte Posten. Wer diese Posten in den Energiepreis mischt, kann später nicht mehr trennen, welche Bewegung vom Markt kommt und welche vom Netz oder vom Gesetzgeber.</p>
+
+<h3>Typisierter Gewerbekunde: getrennte Preisbestandteile</h3>
+<table>
+<thead>
+<tr>
+<th>Bestandteil</th>
+<th>Herkunft des Werts</th>
+<th>Was den Posten verändert</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Energiebeschaffung</td>
+<td>Terminmarkt mit Zeitstempel und Produktkennung</td>
+<td>Lieferjahr, Base oder Peak, Beschaffungsstrategie</td>
+</tr>
+<tr>
+<td>Netzentgelte</td>
+<td>Veröffentlichung des Netzbetreibers</td>
+<td>Netzgebiet, Spannungsebene, Kundengruppe</td>
+</tr>
+<tr>
+<td>Vertrieb und Marge</td>
+<td>interne Kalkulation, Freigabe durch den Einkauf</td>
+<td>Laufzeit, Risiko, Lastprofil</td>
+</tr>
+<tr>
+<td>Abgaben, Umlagen, Steuern, Umsatzsteuer</td>
+<td>eigener gesetzlicher Stand</td>
+<td>Rechtsänderung, nicht die Großhandelsbewegung</td>
+</tr>
+</tbody></table>
+
+<h3>Technische Mindestanforderungen an die Komponentenbrücke</h3>
+<p>Die Software braucht getrennte Datenfelder für Terminmarktpreis, Beschaffungsstrategie, Marge, Netzentgelt, Abgaben, Umlagen, Steuern und Umsatzsteuer. Ein pauschaler Durchschnitt taugt nicht: eine Netzentgeltänderung lässt sich nicht über die Großhandelsbewegung erklären.</p>
+<p>Eine Komponentenbrücke hält für jedes Angebot fest, aus welcher Quelle und von welchem Stand jede Position stammt. Vertrieb setzt den Kundenbezug, Einkauf den Beschaffungsstand. Beide prüfen denselben Vorgang, bevor das Angebot hinausgeht. Durchschnittswerte eines typisierten Kunden ersetzen keinen individuellen Preis. Lastprofil, Netzgebiet, Vertragslaufzeit und Kundengruppe verschieben jede Position. Die Software muss Profile und Laufzeiten abbilden, ohne dass der Vertrieb starre Vorlagen von Hand überschreibt. Fehlt an einer Komponente der Zeitstempel, ist der Angebotspreis nicht mehr nachvollziehbar.</p>
+
+<h2>Arbeitsablauf von der Marktbeobachtung bis zur Freigabe</h2>
+<p><img src="/blog/angebotskalkulation-software/inhalt-1.jpg" loading="lazy" alt="Ein Prozessdiagramm zeigt die fünf Schritte von der Marktbeobachtung bis zur finalen Freigabe eines Angebots."></p>
+<p>Ein Angebot verliert seine Grundlage meist an der Übergabe, nicht in der Formel. Der Einkauf beobachtet den Terminmarkt, der Vertrieb rechnet das Kundenangebot, und Einkaufskomitee oder Geschäftsführung geben unter Zeitdruck frei. Fehlt ein fester Stichtag mit benannter Quelle und Zeitstempel, wandert ein überholter Beschaffungskurs in ein neues Tarifblatt. Oder ein aktuelles Netzentgelt trifft auf einen Marktstand, den niemand mehr zuordnen kann.</p>
+<p>Prüfen Sie den Ablauf deshalb am Weg des Preises durch Vertrieb und Einkauf. Eine lange Funktionsliste sagt nichts darüber, ob derselbe Stand später noch nachvollziehbar ist.</p>
+
+<h3>Die sechs Schritte von der Produktwahl bis zur dokumentierten Freigabe</h3>
+<ol>
+<li><strong>Stichtag und Lieferprodukt festlegen:</strong> Vertrieb und Key Account legen mit dem Kunden Lieferjahr, Base oder Peak, Lastprofil und Lieferzeitraum fest. Erst dann steht der Kontrakt fest, den Einkauf überhaupt beobachten soll.</li>
+<li><strong>Terminmarktpreis mit Zeitstempel und Quelle übernehmen:</strong> Einkauf oder Vertrieb zieht den gültigen Preisstand und speichert Zeitstempel samt Quelle am Vorgang. Liegt das Ziel an einer Schwelle, setzt ein <a href="https://be-energy-systems.de/preisalarm-strom-gas/" rel="noopener">Preisalarm für Strom und Gas</a> an, sobald das Produkt den gesetzten Wert erreicht. Die Bewegung geht in den Vorgang, statt in einer Watchlist zu verschwinden.</li>
+<li><strong>Energiepreis getrennt von regulierten Bestandteilen führen:</strong> Der Beschaffungspreis bleibt getrennt von Netzentgelt, Abgaben, Umlagen, Steuern und Marge. Ändert sich nur eine regulierte Position, wird sie ersetzt. Der gespeicherte Terminmarktpreis bleibt unverändert.</li>
+<li><strong>Dieselbe Preisbasis an den Vertrieb übergeben:</strong> Durchschnittspreise bilden die Kalkulationsgrundlage. Ein Export mit einem Klick liefert Angebot und Kundengespräch dieselbe Zahl. Abschreiben per Hand erzeugt an dieser Stelle die teuerste Abweichung.</li>
+<li><strong>Angebot mit Bindefrist und Gremienbericht erzeugen:</strong> Der Vertrieb setzt eine verbindliche Gültigkeit und erzeugt parallel den Bericht für Einkaufskomitee und Geschäftsführung. Ein PDF-Bericht mit einem Klick zeigt Marktstand und Kalkulationsgrundlage in derselben Fassung.</li>
+<li><strong>Freigabe am verwendeten Stand archivieren:</strong> Die Entscheidung liegt zusammen mit diesem Preisstand ab. Bewegt sich der Markt über die vereinbarte Toleranz, legt das Team eine neue Version mit frischem Stichtag an. Die alte Kalkulation wird nicht still überschrieben.</li>
+</ol>
+
+<h3>Chartanalyse und KI-Einschätzung vor der Freigabe</h3>
+<p>Bei größeren Gewerbekunden und gestaffelten Einkäufen muss der Einkauf die zeitliche Einschätzung vor dem Komitee belegen. Die Chartanalyse arbeitet mit RSI, MACD, Bollinger-Bändern und mindestens 18 Kerzenmustern, bezogen auf Strom Base und Gas THE. Indikatoren strukturieren den Blick. Sie ersetzen weder Quelle noch Zeitstempel des Preises.</p>
+<p>Die KI-Prognose ergänzt das, sie entscheidet nicht. Sie gilt für fünf Handelstage, nennt eine Unsicherheitsspanne und die Indikatoren samt Werten, auf denen die Einschätzung beruht. Das Team kann die Aussage prüfen. Kaufen, verkaufen oder abwarten bleibt die Entscheidung des eigenen Einkaufs. </p>
+
+<h2>Auswahl vor dem Anbieterkontakt absichern</h2>
+<p>Viele Auswahlprojekte für eine <strong>Angebotskalkulation Software</strong> scheitern an einer bequemen Annahme: Je länger die Funktionsliste und je stärker die Automatisierung, desto besser das Werkzeug. Im Energievertrieb kehrt sich diese Logik oft um. Eine vollautomatische Empfehlung, deren Datenstand, Kontraktbezug oder Risikospanne niemand im Haus nachvollziehen kann, verdeckt Markt- und Margenrisiken, statt sie zu steuern.</p>
+<p>Bewertet wird deshalb nicht die Zahl der Features, sondern der Weg eines einzigen Angebots durch Vertrieb und Einkauf. Fünf praktische Prüfungen sichern die Auswahl ab, bevor formelle Angebote eingeholt werden. Getestet wird nicht an Beispieldaten aus einer Folienpräsentation, sondern an einem realen Fall aus dem eigenen Tagesgeschäft.</p>
+
+<h3>Fünf Prüfungen vor dem ersten Vertragsgespräch</h3>
+<ol>
+<li><strong>Datenstand gegen die eigene Marktquelle abgleichen:</strong> Lassen Sie sich im Live-System einen aktuellen Preisstand mit sichtbarem Zeitstempel und benannter Quelle zeigen. Vergleichen Sie den Wert direkt mit Ihrer bisherigen Börsen- oder Brokerquelle, um Verzögerungen oder abweichende Kontraktdefinitionen sofort aufzudecken.</li>
+<li><strong>Eigenes Beispielangebot als Komponentenbrücke durchrechnen:</strong> Nehmen Sie eine reale Gewerbekundenanfrage aus den vergangenen Wochen und bilden Sie Beschaffung, Netzentgelt, Abgaben, Umlagen, Steuern und Marge in getrennten Feldern ab. Prüfen Sie, wie schnell sich eine einzelne Komponente aktualisieren lässt, ohne den gespeicherten Terminmarktpreis zu überschreiben.</li>
+<li><strong>Freigabe und Nachkalkulation realistisch durchspielen:</strong> Erstellen Sie aus dem Testfall eine Vorlage für Einkaufskomitee und Geschäftsführung. Simulieren Sie anschließend eine Preisänderung am nächsten Handelstag und prüfen Sie, ob das System sauber eine neue Version anlegt und die bisherige Freigabe unverändert erhält.</li>
+<li><strong>Gemeinsame Arbeitsbasis von Vertrieb und Einkauf testen:</strong> Setzen Sie je eine Person aus dem Key Account Management und aus dem Energieeinkauf an denselben Bildschirm. Klären Sie, ob beide Rollen ohne Datenbrüche auf denselben Preisen arbeiten und ob sich Modelle wie eine Tranchenbeschaffung für Strom und Gas oder ein eigenes Preisportal für Geschäftskunden sauber anbinden lassen.</li>
+<li><strong>Datenschutz, Hosting und AVV vorab klären:</strong> Prüfen Sie vor jeder Testphase mit echten Kundendaten, wo die Server stehen, wie Datenbanken und Backups verschlüsselt sind und ob ein Auftragsverarbeitungsvertrag nach Artikel 28 DSGVO vorliegt. Bei KI-Assistenten gehört zudem die Frage auf den Tisch, ob Nutzernamen oder E-Mail-Adressen an Sprachmodelle weitergegeben oder zum Training genutzt werden.</li>
+</ol>
+
+<h3>Realistische Grenzen von Prognosen und konkreter nächster Schritt</h3>
+<p>Wer eine Lösung wie das Price Dashboard von BE Energy Systems prüfen möchte, testet sie am besten direkt an den eigenen Kontrakten. In einem <strong>30-minütigen Video-Gespräch</strong> zeigt der Anbieter den Price Screen, die Chartanalyse und den integrierten KI-Assistenten Kassandra anhand genau der Strom- und Gasprodukte, die das jeweilige Unternehmen tatsächlich handelt. Dabei wird geklärt, welche Teams im Haus damit arbeiten und welcher Funktionsumfang zu den vorhandenen Abläufen passt.</p>
+<blockquote>
+<p>Prognosen sind Werkzeuge für strukturierte Diskussionen im Einkaufskomitee, keine Kristallkugel.</p>
+</blockquote>
+<p>Jede Preisstellung und jeder Beschaffungszeitpunkt beruht deshalb weiterhin auf der eigenen fachlichen Prüfung des Teams, nicht auf der Übernahme einer automatischen Empfehlung.</p>
+
+<h2>Kurze Zusammenfassung</h2>
+<ul>
+<li><strong>Preisstand vor Funktionsfülle:</strong> Bewerten Sie eine Angebotskalkulation Software nach Preisherkunft, sichtbarem Zeitstempel und sauberem Lieferbezug statt nach der Anzahl einzelner Features.</li>
+<li><strong>Klare Trennung aller Ebenen:</strong> Spot- und Terminmarkt, Base- und Peak-Produkte sowie Beschaffungskosten und regulierte Preisbestandteile gehören in strikt getrennte Felder.</li>
+<li><strong>Lückenlose Übergaben:</strong> Vertrieb, Einkauf, Einkaufskomitee und Geschäftsführung brauchen eine gemeinsame Datenbasis, versionierte Komponentenbrücken und eindeutige Nachkalkulationsregeln.</li>
+<li><strong>Sachlicher Einsatz von KI:</strong> Technische Indikatoren und kurzfristige Prognosespannen liefern nachvollziehbare Argumente für Gremien, während die Entscheidung immer bei Ihrem Team verbleibt.</li>
+</ul>
+
+<h2>Häufige Fragen zur Angebotskalkulation Software</h2>
+
+<h3>Wann reicht eine Tabellenkalkulation nicht mehr aus</h3>
+<p>Sobald mehrere Mitarbeiter gleichzeitig Festpreisangebote rechnen, unterschiedliche Preisstände per E-Mail kursieren oder Einkaufskomitees eine revisionssichere Preisherkunft verlangen, stößt eine lokal gepflegte Tabelle an ihre Grenzen. Spätestens wenn Rückfragen zur Version oder zum Stichtag mehr Zeit kosten als die Kalkulation selbst, lohnt sich der Wechsel auf eine zentrale Datenbasis.</p>
+
+<h3>Warum müssen Spotmarkt und Terminmarkt getrennt erfasst werden</h3>
+<p>Beide Märkte folgen unterschiedlichen Preis- und Risikomechaniken. Der Spotmarkt bildet die kurzfristige Lieferung ab, während Festpreis- und Tranchenangebote für Gewerbekunden auf Terminkontrakten für kommende Monate, Quartale oder Jahre aufbauen. Wer beide Ebenen vermischt, kalkuliert ein strukturelles Risiko in das Angebot ein.</p>
+
+<h3>Wie unterstützt Künstliche Intelligenz den Energieeinkauf sachlich</h3>
+<p>Eine sachliche KI-Integration bereitet bestehende Chartsignale strukturiert auf, weist eine nachvollziehbare Unsicherheitsspanne für die kommenden Handelstage aus und beantwortet Fragen zu angezeigten Marktwerten und Indikatoren. Sie ersetzt keine Einkaufsstrategie, verkürzt aber die Vorbereitung von Beschaffungsentscheidungen und internen Abstimmungen.</p>
+
+<h3>Welche Angaben braucht ein prüffähiges Gewerbekundenangebot</h3>
+<p>Ein belastbares Angebot dokumentiert das genaue Marktprodukt samt Lieferjahr und Lastprofil, den Preisstand mit Datum und Quelle, eine klare Gültigkeitsfrist sowie eine getrennte Aufschlüsselung von Energiebeschaffung, Netzentgelten, Abgaben, Umlagen, Steuern und Marge. So bleiben Nachkalkulationen und Rückfragen jederzeit sauber belegbar.</p>
+
+<h2>Quellen</h2>
+<ul>
+<li>Bundesnetzagentur und Bundeskartellamt, Pressemitteilung zum Monitoringbericht 2024 (November 2024)</li>
+<li>Bundesnetzagentur, Pressemitteilung zu SMARD-Strommarktdaten (Januar 2026)</li>
+<li>Bundesnetzagentur und Bundeskartellamt, Monitoringbericht Energie 2025</li>
+<li>Bundesnetzagentur, Monitoring Report 2024 (Phelix-DE-Futures und EEX-Handelsprodukte)</li>
+<li>ACER (European Union Agency for the Cooperation of Energy Regulators), Manual of Procedures for Data Reporting (REMIT)</li>
+<li>Bundesnetzagentur, Verbraucherportal Energie zu Strompreisbestandteilen und Tarifen</li>
+<li>Bundesnetzagentur, Informationen zu Gasspeicherzielen und Versorgungsverantwortung</li>
+<li>Bundesnetzagentur, Übersicht zu Datenerhebung und Energiemarkt-Monitoring (EnWG, GWB)</li>
+<li>Statistisches Bundesamt (Destatis), Erhebung zur Nutzung von Cloud-Services in deutschen Unternehmen 2025</li>
+<li>Silicon, Auswertung der Studie Frends Energy Insight 2024 zur IT-Landschaft in der deutschen Energiewirtschaft</li>
+</ul>
+<hr>
+<p>Wir bei <a href="https://www.be-energy-systems.de" rel="noopener">BE Energy Systems</a> bündeln aktuelle Terminmarktpreise im Price Screen, technische Chartanalyse mit fünftägiger KI-Preisprognose sowie den KI-Assistenten Cassandra als Add-on in einem browserbasierten Price Dashboard für Vertrieb und Energieeinkauf. So arbeiten Ihre Teams auf einer einheitlichen, zeitgestempelten Datenbasis und erstellen Exporte sowie PDF-Berichte für Kundengespräche, Einkaufskomitees und Geschäftsführung ohne Systembrüche. Informieren Sie sich auf unserer Website und vereinbaren Sie ein 30-minütiges Video-Gespräch, in dem wir Ihnen die Plattform direkt anhand Ihrer gehandelten Strom- und Gasprodukte zeigen.</p>
+
+  </article>
+  <p style="margin-top:40px"><a href="/blog/">Alle Beiträge</a> · <a href="/#demo">Kontakt</a></p>
+</div></section></main>
+<footer><div class="wrap">
+  <div>BE Energy Systems · Berlin · support@be-energy-systems.de</div>
+  <nav aria-label="Rechtliches"><a href="/blog/">Blog</a><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a><a href="/#demo">Kontakt</a></nav>
+</div></footer>
+<script data-goatcounter="https://be-energy-systems.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
