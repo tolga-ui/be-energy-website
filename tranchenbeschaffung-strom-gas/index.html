@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tranchenbeschaffung Strom und Gas | BE Energy Systems</title>
-<meta name="description" content="Wie die Beschaffung in Tranchen funktioniert, wann feste Termine und wann Preislimits passen und wie Energieversorger Tranchenmodelle für Geschäftskunden anbieten.">
+<title>Tranchenmodell Strom und Gas: Beispiel | BE Energy Systems</title>
+<meta name="description" content="Tranchenmodell für Strom und Gas erklärt: Rechenbeispiel mit fünf Tranchen, Vergleich mit Festpreis und Spotmarkt, feste Termine oder Preislimits.">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -222,20 +222,25 @@ footer nav{display:flex;gap:24px}
 .more b{display:block;font-family:var(--display);font-size:1.1rem;margin-bottom:6px}
 .more span{font-size:15px;color:var(--ink-soft)}
 @media (max-width:760px){.more{grid-template-columns:minmax(0,1fr)}}
+.cmp{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums;min-width:520px}
+.cmp th,.cmp td{text-align:left;vertical-align:top;padding:11px 14px 11px 0;border-bottom:1px solid var(--line)}
+.cmp th{font-size:13px;color:var(--ink-mute);font-weight:600}
+.cmp .n{text-align:right}
+.article .table-box{margin-top:20px}
 </style>
 <link rel="canonical" href="https://be-energy-systems.de/tranchenbeschaffung-strom-gas/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="BE Energy Systems">
-<meta property="og:title" content="Tranchenbeschaffung Strom und Gas | BE Energy Systems">
-<meta property="og:description" content="Wie die Beschaffung in Tranchen funktioniert, wann feste Termine und wann Preislimits passen und wie Energieversorger Tranchenmodelle für Geschäftskunden anbieten.">
+<meta property="og:title" content="Tranchenmodell Strom und Gas: Beispiel | BE Energy Systems">
+<meta property="og:description" content="Tranchenmodell für Strom und Gas erklärt: Rechenbeispiel mit fünf Tranchen, Vergleich mit Festpreis und Spotmarkt, feste Termine oder Preislimits.">
 <meta property="og:url" content="https://be-energy-systems.de/tranchenbeschaffung-strom-gas/">
 <meta property="og:image" content="https://be-energy-systems.de/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="de_DE">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Beschaffung in Tranchen: Strom und Gas in Teilmengen kaufen", "url": "https://be-energy-systems.de/tranchenbeschaffung-strom-gas/", "description": "Wie die Beschaffung in Tranchen funktioniert, wann feste Termine und wann Preislimits passen und wie Energieversorger Tranchenmodelle für Geschäftskunden anbieten.", "inLanguage": "de-DE", "isPartOf": {"@type": "WebSite", "name": "BE Energy Systems", "url": "https://be-energy-systems.de/"}, "publisher": {"@type": "Organization", "name": "BE Energy Systems", "url": "https://be-energy-systems.de/"}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie viele Tranchen sind sinnvoll?", "acceptedAnswer": {"@type": "Answer", "text": "Das hängt von Menge und Risikobereitschaft ab. Mehr Tranchen glätten den Preis stärker, machen aber auch mehr Arbeit."}}, {"@type": "Question", "name": "Ist der Kauf in Tranchen immer günstiger?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Er schützt vor dem ungünstigsten Zeitpunkt, garantiert aber nicht den günstigsten."}}, {"@type": "Question", "name": "Was ist ein Preislimit?", "acceptedAnswer": {"@type": "Answer", "text": "Eine Schwelle, bei der eine Tranche gekauft wird. Ein Preisalarm zeigt Ihnen sofort, wenn der Markt sie erreicht."}}, {"@type": "Question", "name": "Für welche Kunden eignet sich ein Tranchenmodell?", "acceptedAnswer": {"@type": "Answer", "text": "Für Geschäftskunden mit größerem Verbrauch, die ihren Einkauf aktiv steuern wollen."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Tranchenmodell: Strom und Gas in Teilmengen beschaffen", "url": "https://be-energy-systems.de/tranchenbeschaffung-strom-gas/", "description": "Tranchenmodell für Strom und Gas erklärt: Rechenbeispiel mit fünf Tranchen, Vergleich mit Festpreis und Spotmarkt, feste Termine oder Preislimits.", "inLanguage": "de-DE", "isPartOf": {"@type": "WebSite", "name": "BE Energy Systems", "url": "https://be-energy-systems.de/"}, "publisher": {"@type": "Organization", "name": "BE Energy Systems", "url": "https://be-energy-systems.de/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Was ist ein Tranchenmodell?", "acceptedAnswer": {"@type": "Answer", "text": "Beim Tranchenmodell wird die Energiemenge für ein Lieferjahr in mehrere Teile zerlegt und zu verschiedenen Zeitpunkten am Terminmarkt gekauft. Der Endpreis ist der Durchschnitt aller Käufe, gewichtet nach Menge."}}, {"@type": "Question", "name": "Wie viele Tranchen sind sinnvoll?", "acceptedAnswer": {"@type": "Answer", "text": "Das hängt von Menge und Risikobereitschaft ab. Mehr Tranchen glätten den Preis stärker, machen aber auch mehr Arbeit."}}, {"@type": "Question", "name": "Ist der Kauf in Tranchen immer günstiger?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Er schützt vor dem ungünstigsten Zeitpunkt, garantiert aber nicht den günstigsten."}}, {"@type": "Question", "name": "Was ist ein Preislimit?", "acceptedAnswer": {"@type": "Answer", "text": "Eine Schwelle, bei der eine Tranche gekauft wird. Ein Preisalarm zeigt Ihnen sofort, wenn der Markt sie erreicht."}}, {"@type": "Question", "name": "Für welche Kunden eignet sich ein Tranchenmodell?", "acceptedAnswer": {"@type": "Answer", "text": "Für Geschäftskunden mit größerem Verbrauch, die ihren Einkauf aktiv steuern wollen."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Startseite", "item": "https://be-energy-systems.de/"}, {"@type": "ListItem", "position": 2, "name": "Beschaffung in Tranchen", "item": "https://be-energy-systems.de/tranchenbeschaffung-strom-gas/"}]}</script>
 </head>
 <body>
@@ -253,7 +258,7 @@ footer nav{display:flex;gap:24px}
 <section class="hero"><div class="wrap narrow">
   <div class="hero-copy">
     <p class="eyebrow">Wissen</p>
-    <h1>Beschaffung in Tranchen: Strom und Gas in Teilmengen kaufen</h1>
+    <h1>Tranchenmodell: Strom und Gas in Teilmengen beschaffen</h1>
     <p class="lead">Wer seine ganze Menge an einem Tag kauft, setzt alles auf diesen einen Preis. Bei der Beschaffung in Tranchen verteilen Sie den Kauf auf mehrere Zeitpunkte. Das glättet den Preis und nimmt Druck aus der Entscheidung. Hier lesen Sie, wie das funktioniert und was es im Alltag bedeutet.</p>
     <div class="cta-row"><a class="btn" href="https://calendar.app.google/uS2RHsAQ82iP3Udj9" target="_blank" rel="noopener">Gespräch buchen</a><a class="btn-ghost" href="../">Zum Price Dashboard</a></div>
   </div>
@@ -263,6 +268,37 @@ footer nav{display:flex;gap:24px}
 <p>Für Energieeinkauf und Portfoliomanagement, die Mengen für kommende Lieferjahre beschaffen. Und für den Vertrieb, der Geschäftskunden ein Tranchenmodell anbietet.</p>
 <h2>Wie Tranchen funktionieren</h2>
 <p>Sie teilen die Menge für ein Lieferjahr in mehrere Teile und kaufen jeden Teil zu einem anderen Zeitpunkt am Terminmarkt. Am Ende zahlen Sie den Durchschnitt aus allen Käufen. Ein einzelner schlechter Tag fällt damit weniger ins Gewicht.</p>
+<h2>Rechenbeispiel: 5 MW Base in fünf Tranchen</h2>
+<p>Ein Einkauf braucht für ein Lieferjahr 5 MW Base. Ein Megawatt Base über 365 Tage sind 8.760 MWh, zusammen also 43.800 MWh. Gekauft wird in fünf gleichen Tranchen zu je 1 MW.</p>
+<div class="table-box"><table class="cmp">
+<thead><tr><th>Tranche</th><th class="n">Menge</th><th class="n">Preis</th><th class="n">Kosten</th></tr></thead>
+<tbody>
+<tr><td>1</td><td class="n">8.760 MWh</td><td class="n">92 €/MWh</td><td class="n">805.920 €</td></tr>
+<tr><td>2</td><td class="n">8.760 MWh</td><td class="n">88 €/MWh</td><td class="n">770.880 €</td></tr>
+<tr><td>3</td><td class="n">8.760 MWh</td><td class="n">97 €/MWh</td><td class="n">849.720 €</td></tr>
+<tr><td>4</td><td class="n">8.760 MWh</td><td class="n">85 €/MWh</td><td class="n">744.600 €</td></tr>
+<tr><td>5</td><td class="n">8.760 MWh</td><td class="n">93 €/MWh</td><td class="n">814.680 €</td></tr>
+<tr><td><b>Gesamt</b></td><td class="n"><b>43.800 MWh</b></td><td class="n"><b>91 €/MWh</b></td><td class="n"><b>3.985.800 €</b></td></tr>
+</tbody></table></div>
+<p class="caption">Beispielwerte, keine Marktpreise.</p>
+<p>Wäre die ganze Menge zum höchsten Preis von 97 €/MWh gekauft worden, hätte sie 262.800 € mehr gekostet. Zum niedrigsten Preis von 85 €/MWh wären es 262.800 € weniger gewesen. Welcher Tag der günstigste war, weiß man erst hinterher. Der Durchschnitt liegt dazwischen und lässt sich planen.</p>
+<h2>Tranchenmodell, Festpreis und Spotmarkt im Vergleich</h2>
+<div class="table-box"><table class="cmp">
+<thead><tr><th>Modell</th><th>Preis entsteht</th><th>Preisrisiko</th><th>Aufwand</th></tr></thead>
+<tbody>
+<tr><td><b>Festpreis</b></td><td>an einem Tag für die ganze Menge</td><td>hängt an diesem einen Zeitpunkt</td><td>gering</td></tr>
+<tr><td><b>Tranchen</b></td><td>an mehreren Tagen am Terminmarkt</td><td>verteilt, bis zur letzten Tranche teilweise offen</td><td>mittel, der Markt muss beobachtet werden</td></tr>
+<tr><td><b>Spotmarkt</b></td><td>laufend während der Lieferung</td><td>bleibt bis zur Lieferung offen</td><td>mittel bis hoch, je nach Steuerung des Verbrauchs</td></tr>
+</tbody></table></div>
+<p>Die Modelle lassen sich mischen. Zum Beispiel wird die Grundlast in Tranchen am Terminmarkt gekauft und der Rest über den Spotmarkt.</p>
+<h2>In fünf Schritten zum Tranchenplan</h2>
+<ol>
+<li>Menge für das Lieferjahr bestimmen, getrennt nach Base und Peak.</li>
+<li>Zahl und Größe der Tranchen festlegen.</li>
+<li>Zeitraum wählen, in dem gekauft wird, und das Datum, an dem alles gedeckt sein soll.</li>
+<li>Regeln festschreiben: feste Termine, Preislimits oder beides, und wer freigibt.</li>
+<li>Jeden Kauf mit Datum, Menge und Preis dokumentieren und den Durchschnitt mitführen.</li>
+</ol>
 <h2>Feste Termine oder Preislimits</h2>
 <p>Es gibt zwei Wege, den Zeitpunkt festzulegen. Bei festen Terminen kaufen Sie in regelmäßigen Abständen, zum Beispiel jeden Monat einen gleich großen Teil. Das ist einfach und diszipliniert.</p>
 <p>Mit Preislimits kaufen Sie, sobald der Markt eine Schwelle erreicht. Eine Untergrenze nutzt günstige Phasen. Eine Obergrenze schützt davor, dass der Preis davonläuft. In der Praxis kombinieren viele Einkäufer beides: einen Plan mit Terminen und Limits, die einen Kauf vorziehen.</p>
@@ -271,11 +307,12 @@ footer nav{display:flex;gap:24px}
 <h2>Der Aufwand dahinter</h2>
 <p>Tranchen funktionieren nur, wenn jemand den Markt im Blick behält. Im Einkauf heißt das: Preise täglich prüfen und Limits überwachen. Im Vertrieb kommt die Abstimmung mit jedem Kunden dazu, der eine Tranche fixieren möchte. Ohne gutes Werkzeug kostet das viele Telefonate und E-Mails.</p>
 <h2>So geht es mit BE Energy</h2>
-<p>Im Price Dashboard legen Sie Preisalarme als Unter- und Obergrenze an und werden benachrichtigt, sobald ein Limit erreicht ist. Die KI-Prognose zeigt, wohin der Markt in den nächsten fünf Handelstagen tendiert, und hilft beim Tag für die nächste Tranche. Ihre Geschäftskunden bekommen auf Wunsch einen eigenen Zugang mit Ihrem Logo, sehen die Preise selbst und melden sich, wenn der Zeitpunkt für sie passt.</p>
+<p>Im Price Dashboard legen Sie Preisalarme als Unter- und Obergrenze an und werden benachrichtigt, sobald ein Limit erreicht ist. Mehr dazu unter <a href="../preisalarm-strom-gas/">Preisalarm für Strom und Gas</a>. Die KI-Prognose zeigt, wohin der Markt in den nächsten fünf Handelstagen tendiert, und hilft beim Tag für die nächste Tranche. Ihre Geschäftskunden bekommen auf Wunsch einen <a href="../preisportal-geschaeftskunden/">eigenen Zugang mit Ihrem Logo</a>, sehen die Preise selbst und melden sich, wenn der Zeitpunkt für sie passt.</p>
 </div></section>
 <section class="band mist" id="faq"><div class="wrap narrow">
   <h2 class="eyebrow">Häufige Fragen</h2>
   <div class="faq">
+    <details><summary>Was ist ein Tranchenmodell?</summary><p>Beim Tranchenmodell wird die Energiemenge für ein Lieferjahr in mehrere Teile zerlegt und zu verschiedenen Zeitpunkten am Terminmarkt gekauft. Der Endpreis ist der Durchschnitt aller Käufe, gewichtet nach Menge.</p></details>
     <details><summary>Wie viele Tranchen sind sinnvoll?</summary><p>Das hängt von Menge und Risikobereitschaft ab. Mehr Tranchen glätten den Preis stärker, machen aber auch mehr Arbeit.</p></details>
     <details><summary>Ist der Kauf in Tranchen immer günstiger?</summary><p>Nein. Er schützt vor dem ungünstigsten Zeitpunkt, garantiert aber nicht den günstigsten.</p></details>
     <details><summary>Was ist ein Preislimit?</summary><p>Eine Schwelle, bei der eine Tranche gekauft wird. Ein Preisalarm zeigt Ihnen sofort, wenn der Markt sie erreicht.</p></details>
@@ -292,8 +329,8 @@ footer nav{display:flex;gap:24px}
   <h2 class="eyebrow">Zum Weiterlesen</h2>
   <div class="more">
     <a href="../ki-prognose-strom-gas/"><b>KI-Prognose für Strom und Gas</b><span>Was eine Prognose leisten kann und wo ihre Grenzen liegen.</span></a>
-    <a href="../gaspreis-geschaeftskunden-kalkulieren/"><b>Gaspreis für Geschäftskunden kalkulieren</b><span>Was sich beim Gas vom Strom unterscheidet, mit Rechenbeispiel.</span></a>
-    <a href="../"><b>Price Dashboard</b><span>Price Screen, Chartanalyse und Kassandra im Überblick.</span></a>
+    <a href="../preisportal-geschaeftskunden/"><b>Preisportal für Geschäftskunden</b><span>Ein eigener Zugang zu den Preisen, mit Ihrem Logo.</span></a>
+    <a href="../preisalarm-strom-gas/"><b>Preisalarm für Strom und Gas</b><span>Schwelle setzen, statt den ganzen Tag auf den Markt zu schauen.</span></a>
   </div>
 </div></section>
 </main>
