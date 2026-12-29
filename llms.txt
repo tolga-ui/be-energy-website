@@ -3,7 +3,7 @@
 > Price Dashboard für Stadtwerke und Energieversorger: Terminmarktpreise für Strom und Gas, Preisalarme, Chartanalyse, KI-Prognose für die nächsten fünf Handelstage und der KI-Assistent Kassandra. Läuft im Browser, ohne Schnittstelle, Hosting in der EU.
 
 ## Für wen
-- Vertrieb und Key Account Management für Geschäftskunden (Price Screen, Preisalarme, Export ins Angebot)
+- Vertrieb und Key-Account-Management für Geschäftskunden (Price Screen, Preisalarme, Export ins Angebot)
 - Energieeinkauf und Portfoliomanagement (Chartanalyse mit RSI, MACD, Bollinger-Bändern, KI-Prognose mit Spanne)
 - Stadtwerke, die ihren Geschäftskunden einen eigenen Zugang mit eigenem Logo geben wollen
 
@@ -23,10 +23,10 @@
 
 ## Blog
 - [Blog: alle Beiträge](https://be-energy-systems.de/blog/)
-- [Strompreis Prognose: Methoden, Treiber und Unsicherheiten](https://be-energy-systems.de/blog/strompreis-prognose/)
-- [Angebotskalkulation Software: Kriterien im Energievertrieb](https://be-energy-systems.de/blog/angebotskalkulation-software/)
-- [Energieeinkauf Gewerbe: Beschaffungsmodelle im Überblick](https://be-energy-systems.de/blog/energieeinkauf-gewerbe/)
-- [Key Account Management im Energievertrieb: Ein Leitfaden](https://be-energy-systems.de/blog/key-account-management/)
-- [Strompreise Börse heute: Was der Tagespreis wirklich sagt](https://be-energy-systems.de/blog/strompreise-borse-heute/)
-- [Gaspreis Entwicklung Prognose: Faktoren und Szenarien 2026](https://be-energy-systems.de/blog/gaspreis-entwicklung-prognose/)
-- [Energiecontrolling Software: Ansätze und Auswahlkriterien](https://be-energy-systems.de/blog/energiecontrolling-software/)
+- [Strompreisprognose: Methoden, Treiber und Unsicherheiten](https://be-energy-systems.de/blog/strompreis-prognose/)
+- [Angebotskalkulationssoftware: Kriterien im Energievertrieb](https://be-energy-systems.de/blog/angebotskalkulation-software/)
+- [Energieeinkauf im Gewerbe: Beschaffungsmodelle im Überblick](https://be-energy-systems.de/blog/energieeinkauf-gewerbe/)
+- [Key-Account-Management im Energievertrieb: Ein Leitfaden](https://be-energy-systems.de/blog/key-account-management/)
+- [Strompreise an der Börse heute: Was der Tagespreis wirklich sagt](https://be-energy-systems.de/blog/strompreise-borse-heute/)
+- [Gaspreisentwicklung und Prognose: Faktoren und Szenarien 2026](https://be-energy-systems.de/blog/gaspreis-entwicklung-prognose/)
+- [Energiecontrolling-Software: Ansätze und Auswahlkriterien](https://be-energy-systems.de/blog/energiecontrolling-software/)
