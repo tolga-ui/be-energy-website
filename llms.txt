@@ -26,3 +26,4 @@
 - [Strompreis Prognose: Methoden, Treiber und Unsicherheiten](https://be-energy-systems.de/blog/strompreis-prognose/)
 - [Angebotskalkulation Software: Kriterien im Energievertrieb](https://be-energy-systems.de/blog/angebotskalkulation-software/)
 - [Energieeinkauf Gewerbe: Beschaffungsmodelle im Überblick](https://be-energy-systems.de/blog/energieeinkauf-gewerbe/)
+- [Key Account Management im Energievertrieb: Ein Leitfaden](https://be-energy-systems.de/blog/key-account-management/)
