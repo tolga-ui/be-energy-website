@@ -30,3 +30,4 @@
 - [Strompreise an der Börse heute: Was der Tagespreis wirklich sagt](https://be-energy-systems.de/blog/strompreise-borse-heute/)
 - [Gaspreisentwicklung und Prognose: Faktoren und Szenarien 2026](https://be-energy-systems.de/blog/gaspreis-entwicklung-prognose/)
 - [Energiecontrolling-Software: Ansätze und Auswahlkriterien](https://be-energy-systems.de/blog/energiecontrolling-software/)
+- [Bollinger Bänder verstehen: Berechnung und Interpretation](https://be-energy-systems.de/blog/bollinger-bander/)
